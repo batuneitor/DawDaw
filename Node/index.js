@@ -76,6 +76,40 @@ app.post('/Alumnos/Registrar', (req, res) => {
 });
 
 
+app.get('/Alumnos/Notas/Reporte', (req, res) => {
+    var lista;
+     
+    const sql = "Select A.Nombre, A.Apellido, AVG(N.Nota) as Promedio From Notas N JOIN Alumnos A ON N.IdAlumno = A.Id GROUP BY A.Nombre, A.Apellido"
+
+    db.query(sql, (error,results) => {
+
+        if(error){
+            return res.status(500).send('Error al hacer consulta');
+        }else{
+            lista = results;
+            return res.status(200).json(lista);
+        }
+    });
+});
+
+app.get('/Alumnos/Notas/ReporteIndividual/:id', (req, res) => {
+    var lista;
+    const IdAlumno = req.params.id;
+  
+    const sql = "Select A.Id, A.Nombre, A.Apellido, N.Nota as Calificacion From Alumnos A JOIN Notas N On A.Id = N.IdAlumno Where A.Id = ?"
+    const values = [IdAlumno];
+
+    db.query(sql, values, (error,results) => {
+
+        if(error){
+            return res.status(500).send('Error al hacer consulta');
+        }else{
+            lista = results;
+            return res.status(200).json(lista);
+        }
+    });
+});
+
 
 /* Lenvantando el Servidor */
 
@@ -85,4 +119,20 @@ const port = 3000;
 app.listen(port, hostname, () => {
   
   console.log(`Servidor corriendo en http://${hostname}:${port}/`);
+});
+
+app.get('/Alumnos/Notas/Reporte', (req, res) => {
+    var lista;
+     
+    const sql = "Select A.Nombre, A.Apellido, AVG(N.Nota) as Promedio From Notas N JOIN Alumnos A ON N.IdAlumno = A.Id GROUP BY A.Nombre, A.Apellido"
+
+    db.query(sql, (error,results) => {
+
+        if(error){
+            return res.status(500).send('Error al hacer consulta');
+        }else{
+            lista = results;
+            return res.status(200).json(lista);
+        }
+    });
 });

@@ -3,9 +3,9 @@ const mysql = require('mysql2');
 
 //Configurar la conexión
 const connection = mysql.createConnection({
-  host: 'localhost',      // o IP del servidor MySQL
+  host: '127.0.0.1',      // o IP del servidor MySQL
   user: 'root',     // por ejemplo: 'root'
-  password: 'admin123',
+  password: '123456',
   database: 'NodeDb'
 });
 
